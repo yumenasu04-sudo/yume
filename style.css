@@ -1,0 +1,538 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP&family=Montserrat:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f7f1e7;
+  background-image: url('./washi-texture.png'); /*背景*/
+  background-repeat: repeat;
+  background-size: 150px 150px;
+  color: #5c3d2e;
+}
+
+
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+/* コンテナ共通 */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/*  ヘッダー  */
+.site-header {
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(92, 61, 46, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo img {
+  height: 50px;
+  object-fit: contain;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #5c3d2e;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  color: #b26a46;
+  outline: none;
+}
+
+/* ハンバーガー  */
+#menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 25px;
+  position: relative;
+}
+
+#menu-toggle .hamburger,
+#menu-toggle .hamburger::before,
+#menu-toggle .hamburger::after {
+  content: "";
+  display: block;
+  background-color: #5c3d2e;
+  height: 3px;
+  border-radius: 2px;
+  position: absolute;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+#menu-toggle .hamburger {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#menu-toggle .hamburger::before {
+  top: -10px;
+}
+
+#menu-toggle .hamburger::after {
+  top: 10px;
+}
+
+/* メニュー */
+#menu-toggle.active .hamburger {
+  background-color: transparent;
+}
+
+#menu-toggle.active .hamburger::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+#menu-toggle.active .hamburger::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+/* ===== モバイルナビ ===== */
+@media screen and (max-width: 768px) {
+  .main-nav {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    background: #fff;
+    width: 200px;
+    height: calc(100% - 70px);
+    box-shadow: -2px 0 5px rgba(92, 61, 46, 0.2);
+    transition: right 0.3s ease;
+    padding-top: 20px;
+    z-index: 999;
+  }
+
+  .main-nav.open {
+    right: 0;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 20px;
+  }
+
+  #menu-toggle {
+    display: block;
+  }
+}
+
+/*  スライダー */
+.slider {
+  overflow: hidden;
+  margin: 40px 0;
+  position: relative;
+}
+
+.slider-track {
+  display: flex;
+  width: calc(8 * 250px); 
+  animation: scroll 20s linear infinite;
+  gap: 20px;
+}
+
+.slider-track img {
+  width: 250px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(92, 61, 46, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.slider-track img:hover {
+  transform: scale(1.05);
+}
+
+/* 自動スクロール */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 20px)); 
+  }
+}
+
+
+.content {
+  background-color: rgba(255 255 255 / 0.9);
+  padding: 50px 40px;
+  max-width: 900px;
+  margin: 60px auto 80px auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(140, 110, 80, 0.15);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #5c3d2e;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+
+/*  ギャラリー  */
+.photo-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.photo-button img {
+  width: auto;
+  height: 60px;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.photo-button img:hover {
+  opacity: 1.95;
+}
+
+
+/*  ギャラリー  */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0; /* 隙間 */
+  max-width: 10000px;
+  margin: 0 auto 1px auto;
+  margin-top: 10px;
+  border-radius: 52px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(92, 61, 46, 0.1);
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  z-index: 10;
+  position: relative;
+}
+
+/* ギャラリー説明 */
+.gallery-title {
+  font-family: 'Noto Serif JP', serif;
+  text-align: center;
+  font-size: 1.8rem;
+  color: #8e5239;
+  margin-bottom: 25px;
+  letter-spacing: 0.05em;
+  border-bottom: 3px solid #b26a46;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+
+
+/*  お知らせ*/
+#news ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+#news li {
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* ===== アクセス */
+.access-section .access-flex {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.map-container {
+  flex: 1 1 500px;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(92, 61, 46, 0.15);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Instagram部分 */
+.instagram-container {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #b26a46;
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.instagram-container:hover,
+.instagram-container:focus-within {
+  background-color: #8e5239;
+  outline: none;
+}
+
+.instagram-link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.instagram-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+/* ===== フッター ===== */
+footer {
+  background: #5c3d2e;
+  color: #f7f1e7;
+  text-align: center;
+  padding: 20px 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  margin-top: 80px;
+  user-select: none;
+}
+
+/* ===== メディアクエリ（細かい調整） ===== */
+@media (max-width: 600px) {
+  .slider-track img {
+    width: 180px;
+  }
+
+  .content {
+    padding: 30px 20px;
+    margin: 40px 15px;
+  }
+
+  .access-section .access-flex {
+    flex-direction: column;
+  }
+
+  .map-container,
+  .instagram-container {
+    flex: 1 1 100%;
+    height: 280px;
+  }
+}
+
+
+/* グッドデザイン賞お知らせ用 */
+.gda-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  margin-top: 1rem;
+}
+
+.gda-logo {
+  width: 60px;
+  height: auto;
+}
+
+.gda-content {
+  font-family: 'Noto Serif JP', serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+
+
+
+/* グッドデザイン賞カード */
+.gda-section {
+  margin-top: 3rem;
+}
+
+.gda-card {
+  background: #fffdf9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.gda-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.gda-logo {
+  width: 60px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.gda-content h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #c03;
+}
+
+.gda-content p {
+  line-height: 1.8;
+  margin-top: 0.5rem;
+}
+
+.toggle-button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background-color: #c03;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.toggle-button:hover {
+  background-color: #a00;
+}
+
+.past-awards {
+  margin-top: 1rem;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  display: none;
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+.past-awards section {
+  margin-bottom: 1rem;
+}
+
+.past-awards h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  color: #555;
+}
+
+.past-awards ul {
+  list-style: none;
+  padding-left: 1rem;
+}
+
+.past-awards li {
+  margin-bottom: 0.4rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+.product-gallery {
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+
+.product-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.product-item h3 {
+  margin: 12px 0 4px;
+  font-size: 1.1rem;
+  
+}
+
+.product-item p {
+  color: #b00;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+@media screen and (max-width: 768px) {
+  .product-item {
+    width: 100%; /* 1列表示に切り替え */
+  }
+}
+
+
+.product-gallery {
+  display: flex;
+  flex-wrap: wrap;
+}
+.product-item {
+  width: 33.333%;
+}

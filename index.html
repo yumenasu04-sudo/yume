@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工芸の杜｜日本の美と技</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ヘッダー-->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">
+        
+        <a href="#"><img src="./fores_header_logoH.png.webp" alt="ロゴ" /></a>
+      </h1>
+
+      <nav class="main-nav" aria-label="ナビ">
+        <ul>
+          <li><a href="#about">会社概要</a></li>
+          <li><a href="#gallery">ギャラリー</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <li>
+  <select id="language-select" aria-label="言語切り替え">
+    <option value="ja">Language</option>
+    <option value="ja">日本語</option>
+    <option value="en">English</option>
+  </select>
+</li>
+
+      <!--ハンバーガーメニュー -->
+      <button id="menu-toggle" aria-label="メニュー">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+    
+
+  </header>
+
+
+  <main>
+
+  
+    <section class="slider" aria-label="作品">
+      <div class="slider-track">
+        <img src="./回る1.1.webp" alt="作品1" />
+        <img src="./回る2.3.jpeg" alt="作品2" />
+        <img src="./回る３.webp" alt="作品3" />
+        <img src="./回る４.webp" alt="作品4" />
+        <!-- 繰り返し -->
+        <img src="./回る1.1.webp" alt="作品1" />
+        <img src="./回る2.3.jpeg" alt="作品2" />
+        <img src="./回る３.webp" alt="作品3" />
+        <img src="./回る４.webp" alt="作品4" />
+      </div>
+    </section>
+
+    <!-- 会社概要 -->
+    <section id="about" class="content">
+      <h2>会社概要</h2>
+      <p>和紙の温もりを通じて、癒しと安らぎを届けたい。</p>
+      <p>美濃和紙ならではの温かみのある灯りを。</p>
+      <p>一三〇〇年の歴史を重ねた「美濃和紙」を中心に、全国の趣ある和紙を使用した「和の灯りや生活の道具」のオリジナルブランド。伝統工芸「岐阜提灯」の発祥の地にあって、その伝統技法を駆使し、美しさと機能をあわせ持つ和紙インテリア製品を作り続けてきました。</p>
+    </section>
+
+    <!-- ギャラリー -->
+    <section id="gallery" class="content">
+      <h2>GALLERY</h2>
+      <!-- <div class="photo-buttons">
+        <a href="#" class="photo-button"><img src="./botann1.webp" alt="ボタン1" /></a>
+        <a href="#" class="photo-button"><img src="./botan2.gif" alt="ボタン2" /></a>
+        <a href="#" class="photo-button"><img src="./botan３.jpeg" alt="ボタン3" /></a>
+      </div> -->
+      <div class="gallery">
+        <a href="https://croix.co.jp/?mode=cate&cbid=681769&csid=0&srsltid=AfmBOoq-H5Zjkie7L0QsZ7CF_FxTb6UM3eOhV15OJEH94GYKqn9WFPyN" target="_blank" rel="noopener noreferrer">
+        <img src="./botann1.webp" alt="染織作品" /></a>
+        <a href="somepage2.html">
+        <img src="./botan2.gif" alt="木工細工" /></a>
+        <a href="somepage3.html">
+        <img src="./botan3.jpeg" alt="金工作品" /></a>
+      </div>
+    </section>
+
+    <!-- お知らせ -->
+    <!-- グッドデザイン賞  -->
+<section class="content gda-section">
+  <div class="gda-card">
+    <div class="gda-header">
+      <img src="./botan4.png" alt="グッドデザイン賞ロゴ" class="gda-logo" />
+      <div class="gda-content">
+        <h2>グッドデザイン賞 受賞のお知らせ</h2>
+        <p>
+          林工芸株式会社は、美濃和紙を用いた照明デザインが評価され、<strong>2025年度グッドデザイン賞</strong>を受賞いたしました。
+        </p>
+        <p>
+          今後も伝統と革新を融合したものづくりに取り組んでまいります。
+        </p>
+      </div>
+    </div>
+
+    <button class="toggle-button" onclick="toggleAwards()">過去の受賞歴を見る</button>
+
+    <div class="past-awards" id="pastAwards">
+      <section>
+        <h3>2023年</h3>
+        <ul>
+          <li>和紙テーブルランプ</li>
+        </ul>
+      </section>
+      <section>
+        <h3>2021年</h3>
+        <ul>
+          <li>折りたたみ和紙ランタン</li>
+        </ul>
+      </section>
+      <section>
+        <h3>2019年</h3>
+        <ul>
+          <li>モジュール式和照明ユニット</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+
+    <!-- アクセス -->
+    <section id="access" class="content access-section">
+      <h2>ACCESS</h2>
+      <div class="access-flex">
+        <!-- Google Map -->
+        <div class="map-container" aria-label="Googleマップ">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3248.304817323439!2d136.81549107602805!3d35.496740340086184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6003aa8689fb26df%3A0x3217c6978db7adc2!2z5p6X5bel6Iq4!5e0!3m2!1sja!2sph!4v1755580371130!5m2!1sja!2sph"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Instagramリンク -->
+        <div class="instagram-container">
+          <a href="https://www.instagram.com/hayashikougei/" target="_blank" rel="noopener noreferrer" class="instagram-link">
+            <svg xmlns="http://www.w3.org/2000/svg" class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 9.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <p>© 2025 林工芸</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
